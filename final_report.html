@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Polyglot Pipeline Report</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+            background: #f9f9f9;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        /* Background container */
+        #background {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+        /* SVG styling for lines */
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .stage {
+            position: relative;
+            margin-bottom: 20px;
+            padding: 15px 60px 15px 15px; /* extra right padding for icon */
+            border-left: 5px solid #3498db;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            z-index: 1;
+        }
+        .stage img.icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));
+        }
+        code {
+            background: #eee;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="background">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="#6c63ff" stroke-width="4" stroke-opacity="0.15" d="M0 300 Q360 350 720 300 T1440 300" />
+            <path fill="none" stroke="#ff6584" stroke-width="3" stroke-opacity="0.1" d="M0 400 Q360 450 720 400 T1440 400" />
+            <path fill="none" stroke="#3ecf8e" stroke-width="2" stroke-opacity="0.1" d="M0 500 Q360 550 720 500 T1440 500" />
+            <path fill="none" stroke="#f3a712" stroke-width="5" stroke-opacity="0.1" d="M0 600 Q360 650 720 600 T1440 600" />
+        </svg>
+    </div>
+
+    <h1>Polyglot Pipeline Report</h1>
+
+    <div class="stage">
+        <img src="icons/python.webp" alt="Python" class="icon" />
+        <h2>Stage 1: Python</h2>
+        <p>Reads <code>data.json</code>, validates each entry has <code>name</code> and <code>age</code>, and writes it to <code>out_stage1.json</code>.</p>
+    </div>
+
+    <div class="stage">
+        <img src="icons/java.webp" alt="Java" class="icon" />
+        <h2>Stage 2: Java</h2>
+        <p>Increments the <code>age</code> of each person by 1 and outputs the result to <code>out_stage2.json</code>.</p>
+    </div>
+
+    <div class="stage">
+        <img src="icons/haskell.webp" alt="Haskell" class="icon" />
+        <h2>Stage 3: Haskell</h2>
+        <p>Parses <code>out_stage2.json</code> and calculates the average age, saving it to <code>out_stage3.json</code>.</p>
+    </div>
+
+    <div class="stage">
+        <img src="icons/ruby.webp" alt="Ruby" class="icon" />
+        <h2>Stage 4: Ruby</h2>
+        <p>Reads the average age from <code>out_stage3.json</code> and creates an HTML file <code>out_stage4.html</code> displaying it.</p>
+    </div>
+
+    <div class="stage">
+        <img src="icons/go.webp" alt="Go" class="icon" />
+        <h2>Stage 5: Go</h2>
+        <p>Starts a local web server on <code>localhost:8080</code> that serves the HTML file <code>out_stage4.html</code>.</p>
+    </div>
+
+    <div class="stage">
+        <img src="icons/elixir.webp" alt="Elixir" class="icon" />
+        <h2>Stage 6: Elixir</h2>
+        <p>Counts the number of lowercase <code>a</code> and uppercase <code>A</code> in <code>out_stage4.html</code> and writes them to <code>out_stage5.txt</code>.</p>
+    </div>
+
+    <div class="stage">
+        <img src="icons/php.png" alt="PHP" class="icon" />
+        <h2>Stage 7: PHP</h2>
+        <p>Strips HTML tags from <code>out_stage4.html</code>, computes word frequencies, and saves them as JSON in <code>out_stage6.json</code>.</p>
+    </div>
+
+    <div class="stage">
+        <img src="icons/c++.png" alt="C++" class="icon" />
+        <h2>Stage 8: C++</h2>
+        <p>Parses <code>out_stage6.json</code>, sums all word frequencies, and writes the result to <code>result_stage6.txt</code>.</p>
+    </div>
+
+    <div class="stage">
+        <img src="icons/racket.webp" alt="Racket" class="icon" />
+        <h2>Stage 9: Racket</h2>
+        <p>Reads <code>result_stage6.txt</code> and wraps the output with a tag indicating it's the final stage, saving to <code>final_stage9.txt</code>.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,2 @@
+Number of letter 'a' in HTML: 1
+Number of capital letter 'A' in HTML: 2
